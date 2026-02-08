@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все портфолио</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Все портфолио</h1>
+
+<!-- Форма фильтра по навыкам -->
+<form method="get" class="skill-filter">
+  <label for="skill">Фильтр по навыку:</label>
+  <select name="skill" id="skill" onchange="this.form.submit()">
+    <option value="">— Все навыки —</option>
+    {% for skill in tool_icons.keys() %}
+      <option value="{{ skill }}"
+        {% if skill|lower == current_skill %}selected{% endif %}>
+        {{ skill }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+
+<!-- Сетка с карточками портфолио -->
+<div class="grid">
+    {% for p in portfolios %}
+        <div class="card">
+
+            <!-- Аватар -->
+            <img src="{{ url_for('static', filename='uploads/' ~ p['avatar']) if p['avatar'] else url_for('static', filename='placeholder.png') }}" alt="Аватар {{ p['name'] }}">
+
+
+            <!-- Имя пользователя -->
+            <h2>
+                <a href="{{ url_for('view_portfolio', uuid=p['uuid']) }}" target="_blank">
+                    {{ p['name'] }}
+                </a>
+            </h2>
+
+            <!-- Описание -->
+            <p>{{ p['bio'] }}</p>
+
+            <!-- Навыки -->
+            <p><strong>Навыки:</strong> {{ p['skills'] | join(', ') }}</p>
+
+            <!-- GitHub -->
+            {% if p['github'] %}
+                <a href="https://github.com/{{ p['github'] }}" target="_blank">GitHub</a>
+            {% endif %}
+
+            <!-- Telegram -->
+            {% if p['telegram'] %}
+                <a href="{{ p['telegram'] }}" target="_blank">Telegram</a>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+</div>
+
+<!-- Кнопка для создания нового портфолио -->
+<a href="/form" class="button-secondary">Создать новое портфолио</a>
+
+</body>
+</html>

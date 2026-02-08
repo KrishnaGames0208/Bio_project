@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+
+    <!-- ЛЕВАЯ КОЛОНКА -->
+    <div class="profile">
+        {% if avatar %}
+            <img
+    src="{{ url_for('static', filename='uploads/' ~ avatar) }}"
+    alt="Аватар"
+    class="avatar"
+    >
+        {% endif %}
+
+        <h1>{{ name }}</h1>
+        <p class="role">{{ bio }}</p>
+
+        {% if telegram %}
+            <a class="button-secondary" href="https://t.me/{{ telegram }}" target="_blank">
+                Telegram
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА -->
+    <div class="info">
+
+        <h2>Навыки</h2>
+        <ul class="skills">
+            {% for skill in skills %}
+                <li class="badge">{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>GitHub проекты</h2>
+
+        <div class="projects">
+            {% for project in projects %}
+                <div class="project-box">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                    <a href="{{ project.link }}" target="_blank">
+                        Перейти →
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+<p>DEBUG avatar = "{{ avatar }}"</p>
+</body>
+</html>
