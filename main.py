@@ -1,8 +1,5 @@
-import os
 import sqlite3
 import uuid
-
-import requests
 
 from flask import Flask, render_template, request, redirect, url_for
 from werkzeug.utils import secure_filename
