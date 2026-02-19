@@ -84,7 +84,7 @@ def generate():
         filename = secure_filename(f'{uid}_{avatar.filename}').lower()  # <-- added .lower()
         avatar.save(f'static/uploads/{filename}')
         avatar_filename = filename
-    connection = sqlite3.connect('portfolios.db')
+    connection = sqlite3.connect(DB_NAME)
     cursor = connection.cursor()
 
     cursor.execute(
@@ -123,7 +123,7 @@ def view_portfolio(uuid):
     cursor = conn.cursor()
 
     cursor.execute(
-        "SELECT * FROM portfolio WHERE uuid = ?",
+        "SELECT * FROM portfolios WHERE uuid = ?",
         (uuid,)
     )
     user = cursor.fetchone()
